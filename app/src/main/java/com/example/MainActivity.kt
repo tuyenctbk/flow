@@ -1,5 +1,11 @@
 package com.example
 
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,6 +39,14 @@ import com.example.viewmodel.FocusState
 import com.example.viewmodel.FlowViewModel
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
     private val viewModel: FlowViewModel by viewModels()
 
     override fun attachBaseContext(newBase: Context) {
@@ -45,6 +59,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
 
         // Setup Dynamic App Shortcuts
@@ -60,6 +78,8 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val themeMode by viewModel.themeMode.collectAsState()
             MyApplicationTheme(themeMode = themeMode) {
                 val context = androidx.compose.ui.platform.LocalContext.current
@@ -78,6 +98,8 @@ class MainActivity : ComponentActivity() {
                 } else {
                     MainContent(viewModel)
                 }
+            }
+        
             }
         }
     }
@@ -130,6 +152,26 @@ class MainActivity : ComponentActivity() {
                 viewModel.startCalibration()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
 

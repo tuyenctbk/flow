@@ -136,4 +136,16 @@
     <string name="hide_mixer_label">Hide Mixer</string>
     <string name="mix_layers_label">Mix Layers</string>
     <string name="acoustic_blend_title">ACOUSTIC MULTI-LAYER BLEND</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Update Available</string>
+    <string name="in_app_update_available_desc">A newer version is ready on Google Play.</string>
+    <string name="in_app_update_btn_update">Update Now</string>
+    <string name="in_app_update_downloading">Downloading update…</string>
+    <string name="in_app_update_downloading_progress">Downloading update (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Update Ready to Install</string>
+    <string name="in_app_update_ready_desc">Restart the app to complete the update.</string>
+    <string name="in_app_update_btn_restart">Restart</string>
+    <string name="in_app_update_btn_dismiss">Dismiss</string>
+    <string name="in_app_update_installing">Installing update…</string>
 </resources>

@@ -16,8 +16,8 @@ class ExampleUnitTest {
     val palettes = FlowTimerPalette.values()
     assertTrue(palettes.isNotEmpty())
     assertTrue(palettes.contains(FlowTimerPalette.SOLAR_AMBER))
-    assertTrue(palettes.contains(FlowTimerPalette.ZEN_EMERALD))
-    assertTrue(palettes.contains(FlowTimerPalette.CYAN_EQUILIBRIUM))
+    assertTrue(palettes.contains(FlowTimerPalette.EMERALD_ZEN))
+    assertTrue(palettes.contains(FlowTimerPalette.OCEAN_AZURE))
   }
 
   @Test
