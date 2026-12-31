@@ -1626,7 +1626,7 @@ fun SmartPromptOverlay(viewModel: FlowViewModel) {
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
-                        Text("Rate 5 Stars", color = MaterialTheme.colorScheme.onPrimary)
+                        Text("Rate on Google Play", color = MaterialTheme.colorScheme.onPrimary)
                     }
                 }
                 com.example.data.SmartPromptType.SHARE -> {
